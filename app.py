@@ -116,7 +116,7 @@ def cargar_recursos():
     return modelo, clases
 
 
-st.title("Examen_AgroCloud AI_Brayan_Torres")
+st.title("🍅 Examen_AgroCloud AI_Brayan_Torres 🍃")
 st.caption("Diagnóstico inteligente de hojas de tomate con visión por computadora")
 
 try:
