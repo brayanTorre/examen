@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 import numpy as np
 import streamlit as st
 import tensorflow as tf
@@ -80,10 +81,28 @@ def buscar_protocolo(nombre_clase: str):
     return None
 
 
+BASE = Path(__file__).parent
+
+
+def buscar_archivo(condicion):
+    """Busca un archivo en el repositorio (raíz o subcarpetas)."""
+    for p in sorted(BASE.rglob("*")):
+        if p.is_file() and ".git" not in p.parts and condicion(p.name.lower()):
+            return p
+    return None
+
+
 @st.cache_resource
 def cargar_recursos():
-    modelo = tf.keras.models.load_model("modelo.keras", compile=False)
-    with open("clases.json", encoding="utf-8") as f:
+    ruta_modelo = buscar_archivo(lambda n: n.endswith(".keras"))
+    ruta_clases = buscar_archivo(lambda n: n.startswith("clases") and n.endswith(".json"))
+    if ruta_modelo is None or ruta_clases is None:
+        archivos = [str(p.relative_to(BASE)) for p in sorted(BASE.rglob("*")) if p.is_file() and ".git" not in p.parts]
+        raise FileNotFoundError(
+            f"No encuentro modelo (.keras) o clases (.json). Archivos en el repositorio: {archivos}"
+        )
+    modelo = tf.keras.models.load_model(str(ruta_modelo), compile=False)
+    with open(ruta_clases, encoding="utf-8") as f:
         clases = json.load(f)
     return modelo, clases
 
