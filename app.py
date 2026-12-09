@@ -8,7 +8,7 @@ from PIL import Image
 
 IMG_SIZE = (128, 128)
 
-st.set_page_config(page_title="Examen-AgroCloud AI- Brayan Torres", page_icon="🍉", layout="centered")
+st.set_page_config(page_title="AgroCloud", page_icon="🍉", layout="centered")
 
 
 PROTOCOLOS = {
@@ -116,7 +116,7 @@ def cargar_recursos():
     return modelo, clases
 
 
-st.title("🍅 AgroCloud AI")
+st.title("Examen_AgroCloud AI_Brayan_Torres")
 st.caption("Diagnóstico inteligente de hojas de tomate con visión por computadora")
 
 try:
