@@ -9,6 +9,7 @@ https://examen-flua5wexzqx4brzt5lbzge.streamlit.app/
 - Repositorio: GitHub
 - Despliegue: Streamlit Community Cloud
 
+https://github.com/brayanTorre/examen.git
 
 - `app.py`: aplicación Streamlit
 - `examen.ipynb`: notebook ejecutado en Colab
