@@ -6,9 +6,9 @@ from PIL import Image
 
 IMG_SIZE = (128, 128)
 
-st.set_page_config(page_title="AgroCloud AI", page_icon="🍉", layout="centered")
+st.set_page_config(page_title="AgroCloud AI", page_icon="🍅", layout="centered")
 
-
+# Protocolos de acción por enfermedad (clave = texto que aparece en el nombre de la clase)
 PROTOCOLOS = {
     "healthy": {
         "diagnostico": "Hoja sana",
@@ -82,19 +82,20 @@ def buscar_protocolo(nombre_clase: str):
 
 @st.cache_resource
 def cargar_recursos():
-    modelo = tf.keras.models.load_model("modelo.keras")
+    modelo = tf.keras.models.load_model("modelo.keras", compile=False)
     with open("clases.json", encoding="utf-8") as f:
         clases = json.load(f)
     return modelo, clases
 
 
-st.title(" AgroCloud AI")
+st.title("🍅 AgroCloud AI")
 st.caption("Diagnóstico inteligente de hojas de tomate con visión por computadora")
 
 try:
     modelo, clases = cargar_recursos()
 except Exception as e:
-    st.error(f"No se pudo cargar el modelo: {e}")
+    st.error("No se pudo cargar el modelo")
+    st.exception(e)
     st.stop()
 
 archivo = st.file_uploader("Sube la imagen de una hoja", type=["jpg", "jpeg", "png"])
