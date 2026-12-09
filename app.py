@@ -8,9 +8,9 @@ from PIL import Image
 
 IMG_SIZE = (128, 128)
 
-st.set_page_config(page_title="AgroCloud AI", page_icon="🍅", layout="centered")
+st.set_page_config(page_title="Examen-AgroCloud AI- Brayan Torres", page_icon="🍉", layout="centered")
 
-# Protocolos de acción por enfermedad (clave = texto que aparece en el nombre de la clase)
+
 PROTOCOLOS = {
     "healthy": {
         "diagnostico": "Hoja sana",
