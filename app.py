@@ -1,4 +1,5 @@
 import json
+import zipfile
 from pathlib import Path
 import numpy as np
 import streamlit as st
@@ -100,6 +101,14 @@ def cargar_recursos():
         archivos = [str(p.relative_to(BASE)) for p in sorted(BASE.rglob("*")) if p.is_file() and ".git" not in p.parts]
         raise FileNotFoundError(
             f"No encuentro modelo (.keras) o clases (.json). Archivos en el repositorio: {archivos}"
+        )
+    if not zipfile.is_zipfile(ruta_modelo):
+        peso = ruta_modelo.stat().st_size
+        inicio = ruta_modelo.read_bytes()[:150]
+        raise ValueError(
+            f"El archivo {ruta_modelo.name} existe pero NO es un .keras válido (zip). "
+            f"Peso en el servidor: {peso} bytes (el correcto pesa ~6,495,276). "
+            f"Primeros bytes: {inicio!r}"
         )
     modelo = tf.keras.models.load_model(str(ruta_modelo), compile=False)
     with open(ruta_clases, encoding="utf-8") as f:
